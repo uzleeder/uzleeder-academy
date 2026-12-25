@@ -7,6 +7,18 @@
 
 ## 1. Which platform is authoritative?
 
+> **Settled, 25 December 2026: Netlify.** `https://academy.uzleeder.uz` is served
+> by Netlify (`Server: Netlify`, and it answers `401` because the edge gate is
+> doing its job). The CLI confirms the local checkout is linked to the site
+> `uzleeder-academy` (`bd793396-d1fa-4863-870e-445b6be2bb12`) whose project URL
+> is that domain, and `/api/health` reports
+> `{"ok":true,"backend":"netlify-postgres","db":"ok","blob":"netlify-blobs"}` —
+> no missing environment variables.
+>
+> `uzleeder.netlify.app` answers `200` and is a **different** site, not the
+> academy. The evidence below is kept for the record; the Vercel link is a
+> parallel deployment, not production.
+
 The repository is wired for **both** Netlify and Vercel, and `npm run build`
 produces one identical `dist/` for either. That is deliberate and it works — but
 the brief asks for one authoritative strategy, so here is the evidence and the
