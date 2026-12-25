@@ -9,12 +9,16 @@
    takrorlangan edi (data/mission.js, data/phases.js, data/english.js,
    data/habit.js). Endi ular HOSILA: OS.CFG asosiy, qolgani undan keladi.
 
-   Kalendar (brief, 2026-11-25):
-     Pre-launch         26–30 noyabr 2026
-     Asosiy ijro        1 dekabr 2026 – 31 yanvar 2027
-     Yakuniy mustahkam  1–19 fevral 2027
-     IELTS Academic     20 fevral 2027
+   Kalendar (qayta boshlandi 2026-12-25, ertangi kundan):
+     Pre-launch         26–30 dekabr 2026
+     Asosiy ijro        31 dekabr 2026 – 31 yanvar 2027
+     Yakuniy mustahkam  1–19 fevral 2027      (tegilmadi)
+     IELTS Academic     20 fevral 2027        (tegilmadi)
      Maqsad             Overall 7.5 (ko'nikmalar sozlanadi)
+
+   Avvalgi kalendar 26-noyabrda boshlangan edi (86 kun). Bir oy yozuvsiz
+   ötgani uchun reja ertangi kundan qayta boshlanadi: 56 kun. Imtihon
+   sanasi qat'iy bo'lgani uchun qisqargani FAQAT asosiy ijro (62 → 32).
 
    MUHIM: bu reja, kafolat emas. Hech qaysi ball oldindan va'da qilinmaydi.
    ========================================================================== */
@@ -44,7 +48,7 @@
   var PHASES = [
     {
       key: 'prelaunch', n: 0,
-      from: '2026-11-26', to: '2026-11-30',
+      from: '2026-12-26', to: '2026-12-30',
       title: { uz: 'Pre-launch', en: 'Pre-launch' },
       focus: {
         uz: 'Boşlanğiç ölçov: diagnostika, mock, resurslarni tayyorlaş. Ball emas — dalil.',
@@ -53,7 +57,7 @@
     },
     {
       key: 'main', n: 1,
-      from: '2026-12-01', to: '2027-01-31',
+      from: '2026-12-31', to: '2027-01-31',
       title: { uz: 'Asosiy ijro', en: 'Main execution' },
       focus: {
         uz: 'Kunlik iş: luğat, öqiş, tinglaş, yoziş, gapiriş, grammatika, Python.',
@@ -77,8 +81,13 @@
     mission: {
       id: 'ielts-2027-02',
       title: { uz: 'IELTS Academic 7.5', en: 'IELTS Academic 7.5' },
-      /* Butun missiya muddati: pre-launch boshidan yakuniy kungacha */
-      start: '2026-11-26',
+      /* Butun missiya muddati: pre-launch boshidan yakuniy kungacha.
+         2026-12-25 da qayta boshlangan: missiya 26-noyabrda boshlangan edi,
+         lekin bir oy yozuvsiz ötdi. Yöqotilgan kunni "qarz" qilib yurmaymiz
+         (brief 4B) — reja ertangi kundan qayta boshlanadi.
+         Imtihon sanasi va yakuniy 19 kun TEGILMAYDI; qisqargani faqat
+         asosiy ijro: 62 kun örniga 32 kun.                                */
+      start: '2026-12-26',
       end: '2027-02-19',          // missiya oxiri (brief: 19 fevral 2027)
       exam: '2027-02-20',         // IELTS Academic imtihoni
       phases: PHASES

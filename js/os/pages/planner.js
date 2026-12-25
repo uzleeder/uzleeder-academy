@@ -346,7 +346,25 @@
           '<button class="os-btn ghost" data-go="classic/roadmap">' + esc(L({ uz: 'Eski yöl xaritasi', en: 'Classic roadmap' })) + '</button>' +
           '<button class="os-btn ghost" data-go="classic/goal">' + esc(L({ uz: 'Eski maqsad sahifasi', en: 'Classic goal page' })) + '</button>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+      materialFitNote();
+  }
+
+  /* Material reja oynasiga sig'maydimi — halol ayt, o'zim qisqartirmayman.
+     Missiya 2026-12-25 da qayta boshlangani uchun oyna 86 kundan 56 kunga
+     tushdi, ingliz tili materiali esa 144 kunlik. Qaysi darslar tashlab
+     ketilişini o'quvchi hal qiladi; tizim ularni jimgina o'chirmaydi.    */
+  function materialFitNote() {
+    var fit = OS.legacyDates && OS.legacyDates.englishFit;
+    if (!fit || fit.fits) return '';
+    return '<div class="os-note warn" style="margin-top:var(--sp-4)">' + sh().icon('alert') + '<div>' +
+      esc(L({
+        uz: 'Ingliz tili materiali ' + fit.material + ' kunlik, reja oynasi esa ' + fit.window +
+            ' kun. Material qisqartirilmadi va hech narsa o\u02bbchirilmadi — qaysi kunlarni tashlab ketişni o\u02bbzingiz tanlaysiz.',
+        en: 'The English material is ' + fit.material + ' days long and the plan window is ' + fit.window +
+            ' days. Nothing was cut or deleted — which lessons to skip is your call.'
+      })) +
+      '</div></div>';
   }
 
   function statusChipPhase(state) {

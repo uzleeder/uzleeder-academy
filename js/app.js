@@ -45,7 +45,14 @@
   /* src berilsa (classic/… ichidan) o'sha yo'l tahlil qilinadi */
   function parseRoute(src) {
     var h = src != null ? src : (location.hash || '').replace(/^#\/?/, '');
-    if (!h) return { name: 'dashboard' };
+    /* Hash umuman yo'q (sayt birinchi ochilishi): Personal OS da bosh sahifa
+       Boshqaruv markazi (brief 4A). Avval bu yerda eski dashboard qaytardi va
+       redirect ham ishlamasdi — bo'sh yo'l uchun yo'naltirish yo'q.        */
+    if (!h) {
+      return window.OS && OS.NAV
+        ? { name: 'os', head: 'center', tab: '', sub: '', path: 'center' }
+        : { name: 'dashboard' };
+    }
     var parts = h.split('/');
     if (parts[0] === 'lesson') return { name: 'lesson', day: Number(parts[1]) || 1 };
     // #/english — kurs sahifasi, #/english/12 — 12-kun
@@ -173,13 +180,13 @@
       { id: 'os',       dark: true,  sw: ['#0B1220', '#477DFF'] },  /* Personal OS · qorong'i */
       { id: 'os-light', dark: false, sw: ['#F5F7FB', '#2F62DC'] },  /* Personal OS · yorug' */
       { id: 'dark',    dark: true,  sw: ['#07090d', '#f0384e'] },   /* Bold Red · rasmiy */
-      { id: 'light',   dark: false, sw: ['#f6f7f9', '#e01e37'] },   /* Bold Red · qog'oz */
-      { id: 'navy',    dark: true,  sw: ['#0b1f3a', '#c9a227'] },
-      { id: 'emerald', dark: true,  sw: ['#0f2a24', '#10b981'] },
-      { id: 'ocean',   dark: true,  sw: ['#0f1d33', '#3b82f6'] },
-      { id: 'royal',   dark: true,  sw: ['#1e1b3a', '#8b5cf6'] },
-      { id: 'sunset',  dark: true,  sw: ['#2a1a10', '#f97316'] },
-      { id: 'mono',    dark: true,  sw: ['#10141f', '#f2f4f8'] }
+      { id: 'light',   dark: false, sw: ['#f6f7f9', '#e01e37'] }    /* Bold Red · qog'oz */
+      /* 2026-12: bezak mavzulari tanlovdan olib tashlandi (navy, emerald,
+         ocean, royal, sunset, mono). Sabab: Personal OS bitta tinch
+         identitet, o'nta rang tanlovi esa qaror yuki. Ularning CSS
+         bloklari css/tokens.css da turibdi — kerak bo'lsa bitta qator
+         bilan qaytariladi. Saqlangan eski tanlov (masalan 'navy')
+         App.themeOf() orqali jimgina 'os' ga tushadi.                 */
     ],
     /* Eski mavzu nomlari (rebrenddan oldingi) → yangilari. Saqlangan sozlama
        yo'qolmasin: forest→emerald, plum→royal, sand→sunset.                */

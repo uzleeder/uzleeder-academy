@@ -42,15 +42,15 @@ head('Markaziy kalendar (js/os/config.js) — yagona manba');
 
 const C = OS.CFG, cal = OS.cal;
 
-eq(C.mission.start, '2026-11-26', 'missiya boshlanishi 26-noyabr 2026');
+eq(C.mission.start, '2026-12-26', 'missiya boshlanishi 26-dekabr 2026 (qayta boshlandi)');
 eq(C.mission.end, '2027-02-19', 'missiya tugashi 19-fevral 2027');
 eq(C.mission.exam, '2027-02-20', 'IELTS imtihoni 20-fevral 2027');
 eq(C.target.overall, 7.5, 'maqsad overall 7.5');
 eq(C.target.guarantee, false, 'ball KAFOLATLANMAYDI');
 
 eq(C.mission.phases.length, 3, 'uch bosqich');
-eq(C.mission.phases[0].from + '→' + C.mission.phases[0].to, '2026-11-26→2026-11-30', 'pre-launch 26–30 noyabr');
-eq(C.mission.phases[1].from + '→' + C.mission.phases[1].to, '2026-12-01→2027-01-31', 'asosiy ijro 1 dek — 31 yan');
+eq(C.mission.phases[0].from + '→' + C.mission.phases[0].to, '2026-12-26→2026-12-30', 'pre-launch 26–30 dekabr');
+eq(C.mission.phases[1].from + '→' + C.mission.phases[1].to, '2026-12-31→2027-01-31', 'asosiy ijro 31 dek — 31 yan');
 eq(C.mission.phases[2].from + '→' + C.mission.phases[2].to, '2027-02-01→2027-02-19', 'yakuniy 1–19 fevral');
 
 /* Bosqichlar uzluksiz va ustma-ust tushmaydi */
@@ -62,12 +62,12 @@ for (let i = 1; i < C.mission.phases.length; i++) {
 }
 ok(gapOk, 'bosqichlar orasida bo\'shliq va ustma-ustlik yo\'q');
 
-eq(cal.totalDays(), 86, 'missiya 86 kun (26 noy → 19 fev)');
-eq(cal.dayNumber('2026-11-26'), 1, 'birinchi kun = 1');
-eq(cal.dayNumber('2027-02-19'), 86, 'oxirgi kun = 86');
-eq(cal.dayNumber('2026-11-25'), -1, 'missiyadan oldingi kun oraliqda emas');
-eq(cal.daysToExam('2026-11-26'), 86, 'imtihongacha 86 kun');
-eq(cal.phaseOf('2026-12-15').key, 'main', '15-dekabr asosiy ijroda');
+eq(cal.totalDays(), 56, 'missiya 56 kun (26 dek → 19 fev)');
+eq(cal.dayNumber('2026-12-26'), 1, 'birinchi kun = 1');
+eq(cal.dayNumber('2027-02-19'), 56, 'oxirgi kun = 56');
+eq(cal.dayNumber('2026-12-25'), -1, 'missiyadan oldingi kun oraliqda emas');
+eq(cal.daysToExam('2026-12-26'), 56, 'imtihongacha 56 kun');
+eq(cal.phaseOf('2027-01-15').key, 'main', '15-yanvar asosiy ijroda');
 eq(cal.phaseOf('2027-02-10').key, 'final', '10-fevral yakuniy bosqichda');
 eq(cal.phaseOf('2027-02-20'), null, 'imtihon kuni bosqichdan tashqarida');
 eq(cal.inMission('2027-02-19'), true, 'oxirgi kun missiya ichida');
@@ -88,6 +88,10 @@ ok(C.target.editable === true, 'ko\'nikma maqsadlari tahrirlanadi');
 /* Pre-launch vazifalari brief ro'yxatiga mos */
 eq(C.prelaunch.length, 9, 'pre-launch: 9 vazifa');
 ok(C.prelaunch.some(t => t.ev === 'mock'), 'pre-launch ichida Cambridge mock bor');
+/* Qayta boshlangandan keyin ham ikki qat'iy nuqta joyida: imtihon sanasi
+   va yakuniy 19 kun. Qisqargani faqat asosiy ijro.                      */
+eq(cal.diffDays(C.mission.phases[1].from, C.mission.phases[1].to) + 1, 32, 'asosiy ijro 32 kun');
+eq(C.mission.exam, '2027-02-20', 'imtihon sanasi qayta boshlashda TEGILMADI');
 ok(C.prelaunch.some(t => t.id === 'pl-errors'), 'pre-launch ichida xatolar daftarini tayyorlash bor');
 eq(C.finalFocus.length, 8, 'yakuniy bosqich: 8 yo\'nalish');
 ok(C.finalFocus.some(f => f.id === 'f-rest'), 'yakuniy bosqichda dam va uyqu bor');
@@ -162,7 +166,7 @@ OS.NAV.DEST.forEach(d => {
 /* Sanalar BOSHQA modullarda qayta yozilmaganini tekshiramiz: yangi
    kalendar qiymatlari faqat config.js da bo'lishi kerak.            */
 const otherDates = ['js/mission.js', 'js/habit.js', 'js/app.js', 'js/store.js']
-  .filter(f => /2026-11-26|2027-02-19/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+  .filter(f => /2026-12-26|2027-02-19/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
 ok(otherDates.length === 0, 'yangi kalendar sanalari faqat config.js da' +
   (otherDates.length ? ' (topildi: ' + otherDates.join(', ') + ')' : ''));
 
@@ -173,7 +177,7 @@ const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
 ok(/url\.pathname\.indexOf\('\/api\/'\) === 0\) return/.test(sw), 'oflayn: /api/ keshlanmaydi (faqat tarmoq)');
 ok(/url\.search\.indexOf\('v='\) >= 0/.test(sw), 'oflayn: ?v= li resurslar keshlanadi');
 const osRefs = (indexHtml.match(/js\/os\/[\w\/.-]+\.js\?v=/g) || []).length;
-eq(osRefs, 16, 'oflayn: 16 ta OS fayli versiya belgisi bilan ulangan (demak keshlanadi)');
+eq(osRefs, 17, 'oflayn: 17 ta OS fayli versiya belgisi bilan ulangan (demak keshlanadi)');
 ok(/css\/os\.css\?v=/.test(indexHtml), 'oflayn: css/os.css versiya belgisi bilan ulangan');
 
 /* Build oq ro'yxati OS fayllarini olib chiqadi (js/ va css/ to'liq) */
